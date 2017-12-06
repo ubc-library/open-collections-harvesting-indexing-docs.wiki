@@ -1,1 +1,1 @@
-Welcome to the open-collections-harvesting-indexing-docs wiki!
+# UBC Open Collections Indexing and Harvesting Documentation
