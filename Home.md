@@ -6,4 +6,4 @@ UBC Open Collections Indexing and Harvesting publicly available documentation. B
 * Harvesting workflows (DSpace, CONTENTdm and Dataverse). 
 * Detailed workflow of IIIF implementation in Open Collections.
 
-If you are a UBC Library IT staff looking for specific information about harvesting and indexing please access UBC Library IT Confluence documentation at https://confluence.it.ubc.ca/display/LSIT/OC+-+Harvesting+and+Indexing (restricted access).
+If you are a UBC Library IT staff looking for specific information about harvesting and indexing procedures please access UBC Library IT Confluence documentation at https://confluence.it.ubc.ca/display/LSIT/OC+-+Harvesting+and+Indexing (restricted access).
