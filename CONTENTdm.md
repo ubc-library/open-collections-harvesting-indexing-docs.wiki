@@ -34,59 +34,66 @@ Check if item was ever ingested (if it is in any index):
 * If item is not in any index, and “add item true”, proceed to ingesting process, unless a `--debug` flag was used. In this case, skip item. 
 
 For each item to ingest, start ItemManager.php:
-Check system load. If load is being exceeded, pause script for determined time. Otherwise proceed.
-Get item nick and item cisoptr. Nick is the nickname assigned to an item as an unique identifier. Cisoptr is a numerical ID for CONTENTdm. A combination of nick+cisoptr retrieves one item. If retrieval was not successful, provide an error message and stop process. Otherwise proceed.
-Write a daily log to a file.
-Find mapping (crosswalk) files. If file is not found, provide the error message “create file using admin tool” and stop process. Otherwise proceed.
-Create new OC API object.
-Get UBC internals (repo, handle, provenance nick).
-Request URL and get record metadata from URL. 
+* Check system load. If load is being exceeded, pause script for determined time. Otherwise proceed.
+* Get item nick and item cisoptr. Nick is the nickname assigned to an item as an unique identifier. Cisoptr is a numerical ID for CONTENTdm. A combination of nick+cisoptr retrieves one item. If retrieval was not successful, provide an error message and stop process. Otherwise proceed.
+* Write a daily log to a file.
+* Find mapping (crosswalk) files. If file is not found, provide the error message “create file using admin tool” and stop process. Otherwise proceed.
+* Create new OC API object.
+* Get UBC internals (repo, handle, provenance nick).
+* Request URL and get record metadata from URL. 
 
-Start parseItemMetadata function:
-Find mapping (crosswalk) file. If file is not found, provide the error message “create file using admin tool” and stop process. Otherwise proceed.
-Decode JSON file and prepare data array for crosswalk.
-If “language” is empty, assign value “en”. 
-If “ubc.date.sort” is empty, assign sort date based on 'Date' 'DateIssued' 'DateCreated' or 'DateAvailable'.
+* Start parseItemMetadata function:
 
-Look for cisoptr. If not found, provide the error message “Cisoptr not found in CONTENTdm” and stop process. Otherwise proceed.
+    * Find mapping (crosswalk) file. If file is not found, provide the error message “create file using admin tool” and stop process. Otherwise proceed.
+    * Decode JSON file and prepare data array for crosswalk.
+    * If “language” is empty, assign value “en”. 
+    * If “ubc.date.sort” is empty, assign sort date based on 'Date' 'DateIssued' 'DateCreated' or 'DateAvailable'.
 
-Retrieve DOI for each record:
-If a DOI is available from CONTENTdm, create a new DOI API object, update record with existing DOI, sleep for determined time, return existing DOI and add DOI information to IsShownAt property.
-If no DOI is available from CONTENTdm, create a new DOI API object and lookup DOI:
-If a DOI is found, update record with existing DOI, return existing DOI and DOI information to IsShownAt property.
-If a DOI is not found, get new DOI, update record with new DOI, return new DOI and DOI information to IsShownAt property.
+* Look for cisoptr. If not found, provide the error message “Cisoptr not found in CONTENTdm” and stop process. Otherwise proceed.
 
-Add provider, digital resource original record and aggregated source repository information.
-Start crosswalk function and get metadata application profile:
-If metadata is not empty and it is not full text, split crosswalked values, perform crosswalk for each value and return array with crosswalked values.
-If metadata is not empty and it is a full text, perform crosswalk and return array with crosswalked value.
-If metadata is empty, skip to the end of the function and return array with crosswalked values.
-Call search transformation.
-Request URL, get image information from URL and parse image information.
-Parse system internals (Digital identifier, internal handle, transcript, etc.) and sort date.
-Check system load. If load is being exceeded, pause script for determined time. Otherwise proceed.
-Check for a compound object:
-If it is not a compound object, skip the rest of the process until get full text step.
-If it is a compound object, find children, decode JSON file, request URL, get compound object information from URL, request URL again, get each page metadata from URL, decode JSON file. 
-Start parseItemMetadata function:
-Find mapping (crosswalk) file. If file is not found, provide the error message “create file using admin tool” and stop process. Otherwise proceed.
-Decode JSON file and prepare data array for crosswalk.
-If “language” is empty, assign value “en”. 
-If “ubc.date.sort” is empty, assign sort date based on 'Date' 'DateIssued' 'DateCreated' or 'DateAvailable'.
-Start crosswalk function and get metadata application profile:
-If metadata is not empty OR if it is full text, perform crosswalk for each value and return array with crosswalked values.
-If metadata is empty, skip to the end of the function and return array with crosswalked values.
-Request URL, get image information from URL and parse image information.
-Parse system internals (Digital identifier, internal handle, transcript, etc.) and sort date.
-If there are more children records to process, repeat the process, otherwise proceed.
-Get full text, verify SortDate.
-Check system load. If load is being exceeded, pause script for determined time. Otherwise proceed.
-Verify if a JSON file already exists to write the outputs. If yes, remove the existing file. If not, create a JSON file with metadata contents. Sleep for determined time.
-If file creation was not successful, provide an error message and end the process. If successful, find existing instances of the item and schedule for deletion.
-Create new OC item. If not successful, write log and send error message. If successful and the item is not in daily index, delete old entry. If successful and in daily index, ignore entry.
-Remove JSON file, dailyLog file, add alias to index and sleep for determined time. End of ItemManager.php
-Check system load. If load is being exceeded, pause script for determined time. Otherwise proceed.
-Count records found (cisoptr) and provide a message with the results. 
-Loof for duplicates (count > 1) and provide a message with the results. If there are duplicates, list them using JSON encoding. Otherwise proceed.
-Provide a message with the number of items that were skipped because they were in the daily index. Provide message “Finished Looping through Collection: {$id}” and Exit.
+* Retrieve DOI for each record:
+    * If a DOI is available from CONTENTdm, create a new DOI API object, update record with existing DOI, sleep for determined time, return existing DOI and add DOI information to IsShownAt property.
+    * If no DOI is available from CONTENTdm, create a new DOI API object and lookup DOI:
+        * If a DOI is found, update record with existing DOI, return existing DOI and DOI information to IsShownAt property.
+        * If a DOI is not found, get new DOI, update record with new DOI, return new DOI and DOI information to IsShownAt property.
+
+* Add provider, digital resource original record and aggregated source repository information.
+
+* Start crosswalk function and get metadata application profile:
+    * If metadata is not empty and it is not full text, split crosswalked values, perform crosswalk for each value and return array with crosswalked values.
+    * If metadata is not empty and it is a full text, perform crosswalk and return array with crosswalked value.
+    * If metadata is empty, skip to the end of the function and return array with crosswalked values.
+
+* Call search transformation.
+* Request URL, get image information from URL and parse image information.
+* Parse system internals (Digital identifier, internal handle, transcript, etc.) and sort date.
+* Check system load. If load is being exceeded, pause script for determined time. Otherwise proceed.
+
+* Check for a compound object:
+    * If it is not a compound object, skip the rest of the process until get full text step.
+    * If it is a compound object, find children, decode JSON file, request URL, get compound object information from URL, request URL again, get each page metadata from URL, decode JSON file. 
+
+    * Start parseItemMetadata function:
+        * Find mapping (crosswalk) file. If file is not found, provide the error message “create file using admin tool” and stop process. Otherwise proceed.
+        * Decode JSON file and prepare data array for crosswalk.
+        * If “language” is empty, assign value “en”. 
+        * If “ubc.date.sort” is empty, assign sort date based on 'Date' 'DateIssued' 'DateCreated' or 'DateAvailable'.
+
+    * Start crosswalk function and get metadata application profile:
+        * If metadata is not empty OR if it is full text, perform crosswalk for each value and return array with crosswalked values.
+        * If metadata is empty, skip to the end of the function and return array with crosswalked values.
+    * Request URL, get image information from URL and parse image information.
+    * Parse system internals (Digital identifier, internal handle, transcript, etc.) and sort date.
+    * If there are more children records to process, repeat the process, otherwise proceed.
+
+* Get full text, verify SortDate.
+* Check system load. If load is being exceeded, pause script for determined time. Otherwise proceed.
+* Verify if a JSON file already exists to write the outputs. If yes, remove the existing file. If not, create a JSON file with metadata contents. Sleep for determined time.
+* If file creation was not successful, provide an error message and end the process. If successful, find existing instances of the item and schedule for deletion.
+* Create new OC item. If not successful, write log and send error message. If successful and the item is not in daily index, delete old entry. If successful and in daily index, ignore entry.
+* Remove JSON file, dailyLog file, add alias to index and sleep for determined time. End of ItemManager.php
+* Check system load. If load is being exceeded, pause script for determined time. Otherwise proceed.
+* Count records found (cisoptr) and provide a message with the results. 
+* Loof for duplicates (count > 1) and provide a message with the results. If there are duplicates, list them using JSON encoding. Otherwise proceed.
+* Provide a message with the number of items that were skipped because they were in the daily index. Provide message “Finished Looping through Collection: {$id}” and Exit.
 
