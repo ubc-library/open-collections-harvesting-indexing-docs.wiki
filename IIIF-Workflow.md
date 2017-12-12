@@ -1,0 +1,1 @@
+Detailed workflow of IIIF implementation in Open Collections. Available at: https://github.com/ubc-library/open-collections-harvesting-indexing-docs/blob/master/oc_workflows/OC_IIIF_workflow.pdf
