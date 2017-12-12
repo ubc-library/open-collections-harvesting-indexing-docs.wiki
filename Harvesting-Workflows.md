@@ -3,10 +3,10 @@
 The following workflow is based on:
 
 https://git.library.ubc.ca/open-collections/harvester/blob/master/bin/dspace/process-collection-oai
-
 https://git.library.ubc.ca/open-collections/harvester/blob/master/src/DSpace/ItemManager.php
 
-A diagram version of the workflow is available here:
+A diagram version of the workflow is available here: 
+https://github.com/ubc-library/open-collections-harvesting-indexing-docs/blob/master/oc_workflows/OC_dspace_workflow.pdf
 
 Start a DSpace OAI harvest specifying the environment to process (production or development) and flag:
 
