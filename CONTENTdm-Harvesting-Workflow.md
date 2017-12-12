@@ -1,10 +1,4 @@
-# CONTENTdm Harvesting Workflow
-
-The following workflow is based on:
-
-https://git.library.ubc.ca/open-collections/harvester/blob/master/bin/contentdm/process-collection
-
-https://git.library.ubc.ca/open-collections/harvester/blob/master/src/CONTENTdm/ItemManager.php
+The following workflow is based on [process-collection.php](https://git.library.ubc.ca/open-collections/harvester/blob/master/bin/contentdm/process-collection) and [ItemManager.php](https://git.library.ubc.ca/open-collections/harvester/blob/master/src/CONTENTdm/ItemManager.php) scripts (restricted access).
 
 A diagram version of the workflow is available here: https://github.com/ubc-library/open-collections-harvesting-indexing-docs/blob/master/oc_workflows/OC_contentdm_workflow.pdf
 
