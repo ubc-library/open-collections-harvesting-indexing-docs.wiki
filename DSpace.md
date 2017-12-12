@@ -1,4 +1,4 @@
-# DSpace
+# DSpace Harvesting Workflow
 
 The following workflow is based on:
 
