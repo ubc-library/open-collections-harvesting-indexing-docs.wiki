@@ -1,0 +1,1 @@
+High-level view of digital data workflow from repositories to OC application, including creation, upload to repositories, digital preservation, metadata harvesting and indexing, images, audio and video servers and front-end building. Available here: https://github.com/ubc-library/open-collections-harvesting-indexing-docs/blob/master/oc_workflows/OC_repos_workflow.pdf
