@@ -94,6 +94,6 @@ For each item to ingest, start ItemManager.php:
 * Remove JSON file, dailyLog file, add alias to index and sleep for determined time. End of ItemManager.php
 * Check system load. If load is being exceeded, pause script for determined time. Otherwise proceed.
 * Count records found (cisoptr) and provide a message with the results. 
-* Loof for duplicates (count > 1) and provide a message with the results. If there are duplicates, list them using JSON encoding. Otherwise proceed.
+* Look for duplicates (count > 1) and provide a message with the results. If there are duplicates, list them using JSON encoding. Otherwise proceed.
 * Provide a message with the number of items that were skipped because they were in the daily index. Provide message “Finished Looping through Collection: {$id}” and Exit.
 
