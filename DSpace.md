@@ -3,6 +3,7 @@
 The following workflow is based on:
 
 https://git.library.ubc.ca/open-collections/harvester/blob/master/bin/dspace/process-collection-oai
+
 https://git.library.ubc.ca/open-collections/harvester/blob/master/src/DSpace/ItemManager.php
 
 A diagram version of the workflow is available here: 
