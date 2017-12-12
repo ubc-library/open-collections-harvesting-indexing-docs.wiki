@@ -1,10 +1,4 @@
-# Dataverse Harvesting Workflow
-
-The following workflow is based on:
-
-https://git.library.ubc.ca/open-collections/harvester/blob/master/bin/dataverse/process-collection.py
-
-https://git.library.ubc.ca/open-collections/harvester/blob/master/src/Dataverse/ItemManager.php
+The following workflow is based on [process-collection.py](https://git.library.ubc.ca/open-collections/harvester/blob/master/bin/dataverse/process-collection.py) and [ItemManager.php](https://git.library.ubc.ca/open-collections/harvester/blob/master/src/Dataverse/ItemManager.php) scripts (restricted access on GitLab).
 
 A diagram version of the workflow is available here: https://github.com/ubc-library/open-collections-harvesting-indexing-docs/blob/master/oc_workflows/OC_dataverse_workflow.pdf
 
